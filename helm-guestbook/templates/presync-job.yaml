@@ -1,9 +1,10 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: db-migration-2
-  argocd.argoproj.io/hook: PreSync
-  argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+  name: db-migration
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 spec:
   template:
     spec:
