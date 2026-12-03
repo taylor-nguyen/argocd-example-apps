@@ -12,14 +12,14 @@ spec:
       containers:
       - name: db-check
         image: busybox:latest
-        command: ["/bin/sh", "-c"]
-        args: - |
-          - echo "Checking database connection..."
-          - echo "DB_HOST: $(DB_HOST)"
-          - echo "DB_PORT: $(DB_PORT)"
-          - echo "DB_NAME: $(DB_NAME)"
-          - echo "DB_USER: $(DB_USER)"
-          - sleep 10
+        command: ["/bin/sh", "-c", "env; sleep 10]
+        #args: - |
+          #- echo "Checking database connection..."
+          #- echo "DB_HOST: $(DB_HOST)"
+          #- echo "DB_PORT: $(DB_PORT)"
+          #- echo "DB_NAME: $(DB_NAME)"
+          #- echo "DB_USER: $(DB_USER)"
+          #- sleep 10
         envFrom:
         - configMapRef:
             name: database-config
