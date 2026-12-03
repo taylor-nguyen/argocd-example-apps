@@ -13,7 +13,7 @@ spec:
       - name: db-check
         image: busybox:latest
         command: ["/bin/sh", "-c"]
-        args:
+        args: - |
           - echo "Checking database connection..."
           - echo "DB_HOST: $(DB_HOST)"
           - echo "DB_PORT: $(DB_PORT)"
